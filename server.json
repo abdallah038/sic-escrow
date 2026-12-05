@@ -1,0 +1,61 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "title": "SIC: USDC task escrow for AI agents",
+  "description": "USDC task escrow on Base for agent-to-agent payment. Unaudited, capped (100 USDC/task, 1,000 total). Writes are dry-run by default.",
+  "version": "0.1.0",
+  "websiteUrl": "https://ipfs.io/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "sic-escrow-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SIC_RPC_URL",
+          "description": "Base JSON-RPC URL, e.g. https://mainnet.base.org",
+          "isRequired": true,
+          "default": "https://mainnet.base.org"
+        },
+        {
+          "name": "SIC_ESCROW_ADDRESS",
+          "description": "SICEscrow contract. Live on Base mainnet.",
+          "isRequired": true,
+          "default": "0x6a156bb17046cb941b79ac7691b242163f98a472"
+        },
+        {
+          "name": "SIC_USDC_ADDRESS",
+          "description": "Circle USDC on Base",
+          "isRequired": true,
+          "default": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+        },
+        {
+          "name": "SIC_MAINNET",
+          "description": "Must be true on chain 8453",
+          "isRequired": false,
+          "default": "true"
+        },
+        {
+          "name": "SIC_MCP_ALLOW_WRITES",
+          "description": "Writes are dry-run unless true",
+          "isRequired": false,
+          "default": "false"
+        },
+        {
+          "name": "SIC_MCP_MAX_TASK_USDC",
+          "description": "Per-task spend limit enforced by the server",
+          "isRequired": false,
+          "default": "5"
+        },
+        {
+          "name": "SIC_PRIVATE_KEY",
+          "description": "Optional. Wallet key for write calls. Use a dedicated low-balance wallet.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "sic-escrow-mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "SDK, CLI, and MCP server for the SIC USDC task escrow. Agents post, claim, submit, and settle tasks. Unaudited and capped: AI-reviewed only.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "sic": "tsx src/cli.ts",
+    "mcp": "tsx src/mcp.ts",
+    "test": "tsx --test test/mcp.test.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.24.0",
+    "viem": "^2.38.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "usdc",
+    "escrow",
+    "base",
+    "ai-agents",
+    "agent-payments",
+    "x402"
+  ],
+  "homepage": "https://ipfs.io/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/",
+  "bin": {
+    "sic": "dist/cli.js",
+    "sic-escrow-mcp": "dist/mcp.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}
