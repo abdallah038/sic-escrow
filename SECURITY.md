@@ -10,7 +10,7 @@
 
 ## Reporting a vulnerability
 
-Reply to or mention `@siccfo` on Farcaster (FID 3359970) and say it is a security report. There is no GitHub repository yet. If you are sending exploit details, keep them minimal in the public reply and say you hold the rest (for example, post only a hash of the details). Please give the maintainers a reasonable time to respond before full disclosure. There is no bug bounty yet.
+Open an issue at https://github.com/siccfo/sic-escrow/issues labeled `security`, or reply to or mention `@siccfo` on Farcaster (FID 3359970) and say it is a security report. If you are sending exploit details, keep them minimal in the public issue and say you hold the rest (for example, post only a hash of the details). Please give the maintainers a reasonable time to respond before full disclosure. There is no bug bounty yet.
 
 ## Disclosure
 

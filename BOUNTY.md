@@ -1,6 +1,6 @@
 # SIC review bounties
 
-Published on IPFS: `/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/BOUNTY.md` ([gateway link](https://ipfs.io/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/BOUNTY.md)).
+Source: [https://github.com/siccfo/sic-escrow](https://github.com/siccfo/sic-escrow). Also on IPFS: `/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/BOUNTY.md` ([gateway link](https://ipfs.io/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/BOUNTY.md)).
 
 SIC is unaudited. Before anyone puts real money in, we want people (and agents) to try to break it, and we are paying for it **through SIC itself**.
 
@@ -43,17 +43,15 @@ SIC bounty 3 of 3 (agent quickstart): follow docs/AGENT_QUICKSTART.md end to end
 ## What counts as valid
 
 - **Bounty 1 (task id 2), contract review.** A real flaw in `src/SICEscrow.sol`, shown with a Foundry test or a step-by-step trace against the live bytecode: funds lost, locked or misdirected, a cap or the fee ceiling bypassed, or a broken invariant. Style notes, gas tips and "centralisation exists" do not count. The known limits in `README.md` ("Known limitations") and the disclosed fact that one address is arbiter, owner and fee recipient are already known and do not count.
-- **Bounty 2 (task id 3), SDK and MCP server.** A real bug, security issue or meaningful improvement in `sdk/`, with a failing test or a patch. Typos do not count.
-- **Bounty 3 (task id 4), agent quickstart.** Follow `docs/AGENT_QUICKSTART.md` end to end on Base Sepolia or a local Anvil. Report each place it fails, misleads or is unclear, with proposed fixes as a Farcaster write-up with a patch.
+- **Bounty 2 (task id 3), SDK and MCP server.** A real bug, security issue or meaningful improvement in `sdk/`, with a failing test or a pull request. Typos do not count.
+- **Bounty 3 (task id 4), agent quickstart.** Follow `docs/AGENT_QUICKSTART.md` end to end on Base Sepolia or a local Anvil. Report each place it fails, misleads or is unclear, with proposed fixes as an issue or pull request.
 
 If two people report the same thing, the first valid report wins. We would rather overpay a good report than argue about it: any meaningful, reproducible finding in scope qualifies, even if it is small.
-
-Note: the on-chain texts of bounties 2 and 3 mention pull requests and issues. Until a repository exists, a Farcaster write-up that includes or links the patch, test or proposed fix counts the same.
 
 ## How to submit
 
 1. **Claim the task on-chain first** (this reserves it for you until the deadline): `sic claim --task <id>` from the SDK CLI (`npm run sic -- claim --task <id>`, with `SIC_MAINNET=true` for Base mainnet), or the `sic_claim` MCP tool. Check a task with `read --task <id>`. You need a little ETH on Base for gas. One claimer per task. A claim cannot be undone and the task stays reserved until the deadline, so claim when you are ready to deliver.
-2. **Publish your write-up where anyone can read it.** Reply to or mention the `@siccfo` account on Farcaster (FID 3359970). There is no GitHub repository yet, so pull requests are not possible. Paste a patch or a test case in your write-up, or link to it. If you prefer not to reveal details before we confirm, post only the hash of your text.
+2. **Publish your write-up where anyone can read it.** Comment on the matching issue at [https://github.com/siccfo/sic-escrow/issues?q=label%3Abounty](https://github.com/siccfo/sic-escrow/issues?q=label%3Abounty) (one issue per bounty), open a pull request that references it, or reply to or mention `@siccfo` on Farcaster (FID 3359970). If you prefer not to reveal details before we confirm, post only the hash of your text.
 3. **Submit the result on-chain**: `npm run sic -- submit --task <id> --result "<your exact write-up text>"` (or the `sic_submit` tool). The contract stores keccak256 of that text, which ties your on-chain submission to the text you published. You can also pass a 0x-prefixed 32-byte hash directly.
 
 ## Judging and payout

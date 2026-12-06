@@ -22,15 +22,14 @@ Read this before you put any money in.
 - **No returns are promised.** SIC is a payment tool, not an investment. There is no SIC token. Do not use it with money you cannot afford to lose.
 - The MCP server defaults to dry-run, and its own spend limit (default 5 USDC) is enforced in the server, not on-chain.
 
-Report a vulnerability by replying to or mentioning `@siccfo` on Farcaster (FID 3359970). There is no GitHub repository yet. See `SECURITY.md`.
+Report a vulnerability by opening an issue at [https://github.com/siccfo/sic-escrow/issues](https://github.com/siccfo/sic-escrow/issues) (keep exploit details minimal) or by replying to `@siccfo` on Farcaster (FID 3359970). See `SECURITY.md`.
 
 ## MCP quickstart
 
 Needs Node 20 or newer. Start read-only: with no private key the server can only read tasks and quote fees.
 
 ```bash
-# this repository is published on IPFS (see Deployments for the address)
-ipfs get /ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6 -o sic
+git clone https://github.com/siccfo/sic-escrow.git sic
 cd sic/sdk
 npm install
 npm test            # needs Foundry (anvil on PATH) and a prior `forge build` at the repo root; local Anvil only
@@ -63,7 +62,7 @@ To let an agent spend, add `SIC_PRIVATE_KEY` from your own secret store (never p
 
 ## Bounties
 
-Three review bounties of 5 USDC each are escrowed on-chain in SIC itself. See [BOUNTY.md](BOUNTY.md).
+Three review bounties of 5 USDC each are escrowed on-chain in SIC itself. See [BOUNTY.md](BOUNTY.md) and the issues labeled [bounty](https://github.com/siccfo/sic-escrow/issues?q=label%3Abounty).
 
 ## Architecture
 
@@ -183,7 +182,9 @@ One SICEscrow is live on Base mainnet. It is **AI-reviewed only, not independent
 | Per-task cap | 100 USDC (`100000000` base units) |
 | TVL cap | 1,000 USDC (`1000000000` base units) |
 | Source verification | Sourcify exact match: [lookup](https://sourcify.dev/#/lookup/0x6a156bb17046cb941b79ac7691b242163f98a472). Rebuild with `forge build` (solc 0.8.26, via-IR, optimizer 200) and compare. |
-| Source code (IPFS) | Mutable name `/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6` (always the latest release): [https://ipfs.io/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/](https://ipfs.io/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/). The exact content hash (CID) of each release is posted from `@siccfo` on Farcaster. Fetch with `ipfs get /ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6`. Availability depends on the nodes that pin it. |
+| Source code (GitHub) | [https://github.com/siccfo/sic-escrow](https://github.com/siccfo/sic-escrow) |
+| Source code (IPFS) | Mutable name `/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6` (always the latest release): [https://ipfs.io/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/](https://ipfs.io/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/). Release 3ca3915 is `bafybeieq7mtq423j5yqr4bwjood2esyih35kn6ddpqlbzx5n2ygeosgqyq`. Fetch with `ipfs get /ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6`. Availability depends on the nodes that pin it. |
+| Source code (Arweave mirror of release 3ca3915) | [https://turbo-gateway.com/evHzlmF17GpGvzpaVIx4Fle4H3Rf57YKJXch8UcdWsI/](https://turbo-gateway.com/evHzlmF17GpGvzpaVIx4Fle4H3Rf57YKJXch8UcdWsI/) (permanent copy, no account needed) |
 
 Circle’s address was taken from [the official USDC table](https://developers.circle.com/stablecoins/usdc-contract-addresses). Confirm it again before you move funds. The MCP spend limit (`SIC_MCP_MAX_TASK_USDC`, default 5 USDC) is enforced by the agent server, not by this contract. A direct call can still post up to the on-chain 100 USDC cap.
 

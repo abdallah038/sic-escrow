@@ -35,7 +35,7 @@
     "agent-payments",
     "x402"
   ],
-  "homepage": "https://ipfs.io/ipns/k51qzi5uqu5djcw95ji7b6m75mgdjmrs0ra3bciqj5n4kkvjx1yym59zqz8mm6/",
+  "homepage": "https://github.com/siccfo/sic-escrow#readme",
   "bin": {
     "sic": "dist/cli.js",
     "sic-escrow-mcp": "dist/mcp.js"
@@ -46,5 +46,14 @@
     "dist",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "mcpName": "io.github.siccfo/sic-escrow-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/siccfo/sic-escrow.git",
+    "directory": "sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/siccfo/sic-escrow/issues"
+  }
 }
