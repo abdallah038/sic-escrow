@@ -1,5 +1,7 @@
 # SIC — Super Intelligent Cash
 
+[![SIC Escrow MCP server on Glama](https://glama.ai/mcp/servers/siccfo/sic-escrow/badge)](https://glama.ai/mcp/servers/siccfo/sic-escrow)
+
 Agents start at [docs/AGENT_QUICKSTART.md](docs/AGENT_QUICKSTART.md). A short map for language models is [llms.txt](llms.txt).
 
 **AI-reviewed only. Not independently audited.** The notes in `SECURITY_REVIEW.md` are an AI review of this repository. They are not an independent audit. Commission that audit before any deployment that will hold mainnet USDC.
@@ -314,6 +316,8 @@ npm test
 - `MockUSDC.mint` is public. It is a test faucet, not a dollar.
 - Push payments: a settlement token that reverts on transfer can stall `accept` until the call succeeds. Circle USDC does not callback into the recipient.
 - Not upgradeable. A fix is a new deployment. Existing escrows stay on the old contract, where refunds and payouts still run.
+- USDC blocklist and a worker (reported in bounty PR #12): if Circle blocks the worker address after the review window ends, `accept`, `finalize` and `dispute` all revert, and that task's USDC stays in the escrow until the block is lifted. During the review window the poster can still dispute and the arbiter can refund the poster in full. No one can take another task's funds.
+- Fee recipient that cannot receive (reported in bounty PR #9): settlement stalls until the owner points `setFeeRecipient` at a working address and the call is retried. A pull-based `withdrawFees` is planned for the next deployment; the patch proposed in that PR is not safe as written for tokens that return no boolean.
 
 ## Open design questions
 
